@@ -694,3 +694,13 @@ Sensitivity: C and A stay top two and G last under value 45 or effort 35; E pass
 - `scripts/test-local-ci.sh` printed the caller's `SONAR_TOKEN` when that variable was exported; it now unsets it.
 - Eight moderate advisories remain (minimatch, semver), under the threshold.
 - Next: owner decision on PR #147.
+
+## 2026-12-27 — Full project audit
+
+- Report: `docs/architecture/qa/2026-12-27-full-project-audit.md`, on `main` at `19b0a76`. Report only: no code change, no issue created.
+- Method: static checks, then the packaged app driven over CDP against a real Docker 29.10.2 and Compose 5.8.1 in a cloud container.
+- 19 findings: 2 Must, 9 Should, 8 Nice. The Must: Start and Restart drop the project's `--env-file` (label `environment_file`, already noted on 2026-10-23 for the sonarqube stack), and Restart leaves the services of a Compose profile down. In both cases the row shows `on`.
+- #64: the slow backlog is not reproduced, but Reopen from the top of the panel shows the oldest lines, and a busy log cannot be read back.
+- Reviewed by a fresh reviewer; each remark was checked, by a new test when possible, before it was applied.
+- Not run there: `just gate`, SonarQube, Orca, the real tray. The report lists them for the owner's machine.
+- Next: owner decision on the eleven proposed issues and their order.
