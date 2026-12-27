@@ -191,7 +191,7 @@ of #144 under load.
 | F15 | The Engine API version is fixed at `/v1.47`; an older daemon refuses a newer version. README gives no minimum | `docker-observer.ts:7`, `README.md:12` | Read |
 | F16 | Each recomputation runs `stat` on every service. On a hung mount the chain waits up to 2 s, but the `stat` is not cancelled and keeps its libuv thread. After a few recomputations the pool (4 threads by default) could be full, and healthy services would read `missing` too | `file-probe.ts:6-16`, `with-timeout.ts`, `service-controller.ts:284-293` | Read |
 | F17 | `.banners:empty { display: none }` hides the alert region until its first message, which some screen readers then miss | `global.css:157-159`, `Banners.tsx:18` | Read, needs Orca |
-| F18 | Top-level navigation and new windows are blocked, but not navigation inside a sub-frame (`will-frame-navigate`), which rests on the CSP alone. Defence in depth, no exploit known | `index.ts:61-64` | Read |
+| F18 | Top-level navigation and new windows are blocked, but not navigation inside a sub-frame (`will-frame-navigate`), which rests on the CSP alone. Defence in depth, no exploit known | `src/main/index.ts:61-64` | Read |
 | F19 | Quitting during a Restart skips the `up`, so the stack stays stopped with no notice. Deliberate and tested, but undocumented for the user | `service-controller.ts:386,419` | Read |
 
 ## 4. Architecture
