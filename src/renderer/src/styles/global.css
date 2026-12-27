@@ -274,9 +274,22 @@ button:focus-visible {
   font-size: var(--font-size-body);
 }
 
+.running {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .running table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
+}
+
+/* At very narrow widths, equal columns plus cell wrapping keep the table inside the panel. */
+@media (max-width: 359px) {
+  .running table {
+    table-layout: fixed;
+  }
 }
 
 .running th,
