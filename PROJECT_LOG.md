@@ -701,4 +701,4 @@ Sensitivity: C and A stay top two and G last under value 45 or effort 35; E pass
 - Counting rule, unchanged from the hand count of the issue: exports of `src/**/*.ts(x)`, `*.test.*` left out, with a non-empty doc block right above. `fake-docker-daemon.ts` counts: it is a test helper, not a test.
 - 72.1 % (106 of 147 exports) before, 100 % (147) after: the 41 missing blocks are written, none is excluded.
 - Comments only under `src`: no behaviour change.
-- Stacked on #151, not merged yet.
+- Was stacked on #151, merged first (PR #152).
