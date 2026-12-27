@@ -1,5 +1,6 @@
 import { join } from 'node:path'
 
+/** Where the app runs from: decides whether icons come from the package or from the repository. */
 export interface ResourceContext {
   readonly isPackaged: boolean
   /** `process.resourcesPath`: holds `extraResources`, outside the asar (ADR-0006). */

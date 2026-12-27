@@ -4,6 +4,7 @@
 /** Compose's own project name rule: anything else is refused before it reaches the CLI. */
 const PROJECT_NAME = /^[a-z0-9][a-z0-9_-]*$/
 
+/** Whether Compose would accept `name` as is; it is not normalized first (`defaultProjectName` does that). */
 export function isValidProjectName(name: string): boolean {
   return PROJECT_NAME.test(name)
 }

@@ -1,3 +1,4 @@
+/** Bound of one probe: past `timeoutMs`, the service counts as not answering. */
 export interface ProbeOptions {
   readonly timeoutMs: number
 }

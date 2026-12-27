@@ -28,6 +28,7 @@ export interface ServiceView {
   readonly groups: readonly string[]
 }
 
+/** The services with the Docker and pin-file status, shared by the dashboard and the tray, pushed whole. Plain data only: it crosses IPC and is compared as JSON. */
 export interface ControllerState {
   /** `false` while Docker cannot be reached (and before the first snapshot): every control is off (spec §4). */
   readonly dockerAvailable: boolean
@@ -51,6 +52,7 @@ export interface ContainerRow {
   readonly project: string | null
 }
 
+/** UC4: every container and every listening TCP port, read on demand. `ports` is empty when the port scan failed. */
 export interface BackgroundView {
   readonly containers: readonly ContainerRow[]
   readonly ports: readonly BackgroundPort[]
@@ -107,6 +109,7 @@ export interface DockNRollApi {
   onLogsChanged(callback: (state: LogsState | null) => void): () => void
 }
 
+/** Channel names. `stateChanged` and `logsChanged` are pushes to the renderer; the others are calls it makes. */
 export const IPC = {
   getState: 'dock-n-roll:get-state',
   start: 'dock-n-roll:start',

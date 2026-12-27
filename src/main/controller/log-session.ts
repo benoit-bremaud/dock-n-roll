@@ -9,6 +9,7 @@ import type { LogsState } from '../../shared/ipc'
 /** A chatty container is pushed at most this often, whole state, so IPC is never flooded. */
 export const PUSH_EVERY_MS = 200
 
+/** What the log session needs from outside, injected so it is tested without Docker or real timers. */
 export interface LogSessionDeps {
   /** Containers of a listed service; `null` for an unknown id (`ServiceController.containersOf`). */
   containersOf(serviceId: string): readonly ContainerSnapshot[] | null
@@ -20,6 +21,7 @@ export interface LogSessionDeps {
   schedule(run: () => void, delayMs: number): () => void
 }
 
+/** The one logs panel of the app: opening another service or container replaces the current stream. */
 export interface LogSession {
   /**
    * `containerId` is used only if it belongs to the service; else its first running container,
@@ -50,6 +52,10 @@ function sameList(a: LogsState['containers'], b: readonly ContainerSnapshot[]): 
   return a.length === b.length && b.every((c, i) => c.id === a[i]?.id && c.name === a[i].name)
 }
 
+/**
+ * Creates the session with no panel open. New text is pushed at most every `PUSH_EVERY_MS`; every
+ * other change (open, close, end of stream, refresh) at once. Each push carries the whole state.
+ */
 export function createLogSession(deps: LogSessionDeps): LogSession {
   const listeners = new Set<(state: LogsState | null) => void>()
   let state: LogsState | null = null

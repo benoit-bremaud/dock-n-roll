@@ -13,6 +13,7 @@ export type ContainerState =
 /** Docker `State.Health.Status`. */
 export type Health = 'starting' | 'healthy' | 'unhealthy'
 
+/** One container port published on the host. `hostIp` is as Docker reports it: empty or a wildcard means every address. */
 export interface PortBinding {
   readonly hostIp: string
   readonly hostPort: number
@@ -20,6 +21,7 @@ export interface PortBinding {
   readonly protocol: string
 }
 
+/** One container as of its last inspect, reduced to what the app uses; replaced whole, never updated. */
 export interface ContainerSnapshot {
   readonly id: string
   readonly name: string
@@ -34,6 +36,7 @@ export interface ContainerSnapshot {
   readonly publishedPorts: readonly PortBinding[]
 }
 
+/** The Compose project a container belongs to, from its labels once validated: valid name, absolute normalized paths. */
 export interface ComposeProjectRef {
   readonly name: string
   readonly workingDir: string
@@ -72,12 +75,14 @@ export interface PinEntry {
   readonly hidden: boolean
 }
 
+/** Outcome of reading the pin file: the valid entries stay usable whatever the errors. */
 export interface PinFileResult {
   readonly entries: readonly PinEntry[]
   /** One human-readable message per rejected entry or field; never thrown. */
   readonly errors: readonly string[]
 }
 
+/** One row of the list: a discovered Compose project merged with its pin, or a pin with no container yet. */
 export interface Service {
   /**
    * `workingDir + "\0" + projectName`; `workingDir` alone only for a never-started pin with no
@@ -102,6 +107,7 @@ export interface Service {
   readonly invalidReason: string | null
 }
 
+/** A command in progress on a service. A restart has no value of its own: it is a `stop`, then a `start`. */
 export type PendingOperation = 'start' | 'stop'
 
 /**
@@ -116,6 +122,7 @@ export interface MissingPath {
   readonly path: string
 }
 
+/** Everything `deriveStatus` and `allowedControls` depend on: same inputs, same status and controls. */
 export interface StatusInputs {
   readonly containers: readonly ContainerSnapshot[]
   readonly pending: PendingOperation | null
@@ -128,8 +135,10 @@ export interface StatusInputs {
   readonly healthGate: HealthGate
 }
 
+/** The status shown for a service (spec §4), highest precedence first; `partial` is what is left. Computed by `deriveStatus`. */
 export type ServiceStatus = 'invalid' | 'conflict' | 'missing' | 'stopping' | 'starting' | 'on' | 'off' | 'partial'
 
+/** Which commands a service accepts now. Checked again by the controller before it acts, not only by the UI. */
 export interface Controls {
   readonly start: boolean
   readonly stop: boolean
@@ -137,11 +146,13 @@ export interface Controls {
   readonly restart: boolean
 }
 
+/** A host process, as `ss` names it. */
 export interface ProcessRef {
   readonly name: string
   readonly pid: number
 }
 
+/** One listening TCP socket reported by `ss`. `address` is raw: it may be a wildcard, bracketed or carry a `%zone`. */
 export interface ListeningSocket {
   readonly address: string
   readonly port: number
@@ -149,11 +160,13 @@ export interface ListeningSocket {
   readonly process?: ProcessRef
 }
 
+/** Who listens on a port: the process `ss` saw, else the container publishing it, else `unknown`. */
 export type PortOwner =
   | { readonly kind: 'process'; readonly name: string; readonly pid: number }
   | { readonly kind: 'container'; readonly name: string }
   | { readonly kind: 'unknown' }
 
+/** UC4 port row. IPv4 and IPv6 wildcard sockets of one port share a row, under the first address seen. */
 export interface BackgroundPort {
   readonly address: string
   readonly port: number

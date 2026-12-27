@@ -7,6 +7,7 @@ import { API_PREFIX } from './docker-observer'
 
 const HEADERS_TIMEOUT_MS = 5000
 
+/** Receives one followed stream: any number of `onText`, then at most one `onEnd`. */
 export interface LogListener {
   /** Decoded text, stdout and stderr interleaved; lines may be split across calls. */
   onText(text: string): void
@@ -14,6 +15,7 @@ export interface LogListener {
   onEnd(reason: string): void
 }
 
+/** Handle on one followed container, returned at once, before Docker has answered. */
 export interface LogStream {
   /** Final: the request is destroyed and no callback fires afterwards. */
   stop(): void
@@ -22,6 +24,7 @@ export interface LogStream {
 /** Reason of a stream the daemon closed itself: the container stopped (diagram 16). */
 export const STREAM_ENDED = 'Log stream ended'
 
+/** Optional bounds of `followLogs`; without them it waits 5 s for the headers and sends no `since`. */
 export interface FollowOptions {
   /** Wait for the response headers only; a quiet container keeps its stream open. */
   readonly headersTimeoutMs?: number | undefined

@@ -4,11 +4,13 @@ import { containerIds, parseDockerEvent, toContainerSnapshot, type DockerEvent }
 
 // Docker Engine API over its Unix socket, without SDK (ADR-0005). Follows sequence diagram 06.
 
+/** Engine API version every request path starts with, pinned so response shapes do not follow the daemon's version (ADR-0005). */
 export const API_PREFIX = '/v1.47'
 const REQUEST_TIMEOUT_MS = 5000
 const EVENTS_HEADERS_TIMEOUT_MS = 5000
 const EVENTS_PATH = `/events?filters=${encodeURIComponent(JSON.stringify({ type: ['container'] }))}`
 
+/** The socket to observe, plus the retry and batching settings; every default suits the app, tests override them. */
 export interface DockerObserverOptions {
   readonly socketPath: string
   /** Reconnect backoff: first wait (default 1000 ms), doubled up to `maxDelayMs` (default 30 000 ms), reset after a successful sync. */
@@ -22,6 +24,7 @@ export interface DockerObserverOptions {
   readonly maxBatch?: number
 }
 
+/** Receives the observer's output. A callback that throws is logged and does not stop the observation. */
 export interface DockerListener {
   /** The whole snapshot, after the first sync and after every change (once per burst of events). */
   onSnapshot(containers: ContainerSnapshot[]): void

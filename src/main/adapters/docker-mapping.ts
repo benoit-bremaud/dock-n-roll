@@ -87,6 +87,7 @@ export function containerIds(response: unknown): string[] {
   })
 }
 
+/** A Docker event reduced to the container it concerns and what the observer must do about it. */
 export interface DockerEvent {
   readonly id: string
   /** `removed`: drop from the snapshot; `changed`: inspect again. */

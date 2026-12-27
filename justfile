@@ -38,7 +38,11 @@ fast:
 node-guard:
     @node -e 'const want=require("fs").readFileSync(".nvmrc","utf8").trim().split(".")[0]; const v=process.versions.node; if (v.split(".")[0] !== want) { console.error("Node " + v + " found, Node " + want + " required (.nvmrc). Run: mise x -- just <recipe>"); process.exit(1) }'
 
-# eslint, tsc, the electron-vite bundle, typos, the shell scripts, the hooks
+# Doc blocks on at least 90 % of the exports of src, tests excluded (#131): the rule is in the script
+doc-coverage:
+    sh scripts/doc-coverage.sh
+
+# eslint, tsc, the electron-vite bundle, typos, the shell scripts, the hooks, the doc coverage
 lint: node-guard
     pnpm lint
     pnpm typecheck
@@ -46,6 +50,7 @@ lint: node-guard
     typos
     shellcheck --severity=warning scripts/*.sh
     lefthook validate
+    just doc-coverage
 
 # Coverage floor of vitest.config.ts (ADR-0007), then the local CI wiring tests.
 # Unit suites (main process in Node, renderer in happy-dom) + coverage + wiring tests

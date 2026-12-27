@@ -4,6 +4,7 @@ interface SenderFrame {
   readonly url: string
 }
 
+/** The two fields of an `IpcMainInvokeEvent` that identify the caller. `senderFrame` is `null` once the frame is gone. */
 export interface SenderEvent {
   readonly sender: unknown
   readonly senderFrame: SenderFrame | null
