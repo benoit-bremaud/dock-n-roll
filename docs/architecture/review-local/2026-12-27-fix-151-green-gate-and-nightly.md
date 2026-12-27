@@ -12,7 +12,7 @@ Pre-push review of the gate and nightly repair for issue #151, two adversarial r
 
 - Round 1 on `f99b3c5`: Must 1 · Should 3 · Nice 6 · unverified 3 · Push gate: closed
 - Round 2 on `4ea3417`: 10 fixed · 0 not fixed · new Must 0 · new Should 0 · new Nice 4 · **Push gate: open**
-- The 4 new Nice are handled in `2001497` (comments, one trap, one log word), not reviewed again.
+- The 4 new Nice are handled in `2001497` (comments, one trap, one log word); the comment wrapping, missed there, in the commit that updates this line.
 
 ## Pre-merge gate
 

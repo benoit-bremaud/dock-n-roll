@@ -162,8 +162,9 @@ merge pr:
 # secret history (gitleaks, TruffleHog; .trufflehog-exclude keeps out the pin-file test, whose fixture
 # URLs trip the URI detector, and the .penpot files, whose object ids trip the Dockerhub one) fail it;
 # `just check` and toolchain drift only warn. `mise outdated` exits 0 whatever it finds and still
-# lists the global ~/.tool-versions under --no-global, so the drift keeps the mise.toml rows (`--bump`: without it exact pins report nothing; Node is pinned to
-# 22 on purpose, so its row is dropped, like pnpm's, which follows package.json#packageManager).
+# lists the global ~/.tool-versions under --no-global, so the drift keeps the mise.toml rows
+# (`--bump`: without it exact pins report nothing; Node is pinned to 22 on purpose, so its row is
+# dropped, like pnpm's, which follows package.json#packageManager).
 # L3 — nightly on a clean origin/main worktree: audit, Trivy, gitleaks, TruffleHog fail; check, drift warn
 nightly:
     #!/bin/sh
