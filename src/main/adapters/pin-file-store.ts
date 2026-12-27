@@ -17,6 +17,7 @@ const KIB = 1024
 /** A hand-written pin list is a few KiB: anything far larger is a mistake, not pins. */
 export const MAX_PIN_FILE_BYTES = 64 * KIB
 
+/** Handle on the watched pin file; after `close()`, no reload is notified any more. */
 export interface PinFileStore {
   /** Latest pins, with the errors of the latest read. */
   current(): PinFileResult

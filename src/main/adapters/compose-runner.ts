@@ -9,6 +9,7 @@ export interface ComposeResult {
   readonly stderr: string
 }
 
+/** How one `docker` run is launched and bounded; the arguments and extra variables are passed separately. */
 export interface RunOptions {
   /** ADR-0002: the project dir for `up` and `config`, `/` for `stop`. */
   readonly cwd: string

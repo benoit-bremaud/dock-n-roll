@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ControllerState, DockNRollApi } from '../../shared/ipc'
 
+/** What the dashboard can render; both fields are `null` until the first state or read error. */
 export interface ControllerView {
   readonly state: ControllerState | null
   /** Set when the initial read fails; a later push still recovers the view. */

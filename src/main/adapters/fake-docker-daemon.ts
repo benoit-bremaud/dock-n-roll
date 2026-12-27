@@ -3,6 +3,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 // Test stand-in for the Docker Engine API on a Unix socket (docker-observer and docker-logs
 // tests only). Speaks the calls of ADR-0005 and ADR-0008 with the real response shapes.
 
+/** One container of the fake daemon. Mutable: a test edits it, and the next inspect answers with the new values. */
 export interface FakeContainer {
   readonly id: string
   name: string
@@ -18,6 +19,11 @@ function eventLine(action: string, id: string): string {
   return `${JSON.stringify({ Type: 'container', Action: action, Actor: { ID: id, Attributes: {} } })}\n`
 }
 
+/**
+ * In-memory Docker daemon listening on `socketPath` between `start()` and `stop()`. Changing
+ * `containers` sends no event: a test calls `emit` itself, so it controls what the client sees and
+ * when. The faults with `Next` / `next` in their name apply to one request, then clear.
+ */
 export class FakeDockerDaemon {
   readonly containers = new Map<string, FakeContainer>()
   readonly requests: string[] = []

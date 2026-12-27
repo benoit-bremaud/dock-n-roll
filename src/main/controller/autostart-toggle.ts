@@ -1,3 +1,4 @@
+/** The "Start at login" setting as the tray shows it: `enabled()` is the last value read or successfully written. */
 export interface AutostartToggle {
   enabled(): boolean
   /** Writes the opposite setting; a click while a write is in flight is ignored. */

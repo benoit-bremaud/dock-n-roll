@@ -44,6 +44,7 @@ export interface ControllerDeps {
   schedule(run: () => void, delayMs: number): () => void
 }
 
+/** The state of the services and the commands on them, shared by the tray and the IPC. */
 export interface ServiceController {
   state(): ControllerState
   /**

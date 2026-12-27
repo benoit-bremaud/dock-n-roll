@@ -8,7 +8,7 @@
 # nothing when a step fails or HEAD moved (agents-skills ADR-0003); merge refuses a non-numeric PR
 # and a head without attestation and merges with --merge --match-head-commit; sonar refuses a missing
 # or stale coverage report and a missing token; secrets opens every .penpot version in the history and
-# refuses a token or a corrupt archive; node-guard refuses the wrong Node major; L0
+# refuses a token or a corrupt archive; doc-coverage holds its 90 % floor; node-guard refuses the wrong Node major; L0
 # (`just fast`) passes a clean staged change but refuses a staged secret, typo and shell warning.
 # Needs mise, just, lefthook, gitleaks, typos, shellcheck, unzip, python3 (the tool wordings
 # asserted are pinned by mise.lock):
@@ -37,11 +37,13 @@ done
 # Tiers and their composition.
 cd "$root"
 ok() { n=$((n + 1)); }
-for r in fast check gate nightly setup merge smoke sonar; do
+for r in fast check gate nightly setup merge smoke sonar doc-coverage; do
   just --show "$r" > /dev/null 2>&1 || fail "recipe $r missing"; ok
 done
 deps() { just --show "$1" | grep -E "^$1( |:)" | sed 's/.*: *//'; } # deps <recipe>
 [ "$(deps check)" = "lint test security secrets" ] || fail "check must be exactly lint test security secrets"; ok
+# The gate runs the doc coverage through check, then lint (#131).
+just --show lint | grep -q '^ *just doc-coverage$' || fail "lint does not run just doc-coverage"; ok
 # The nightly (#123, agents-skills#427): check and drift warn, vulnerabilities and secrets fail.
 just --show nightly | grep -q '^ *warn just check$' || fail "nightly does not warn on just check"; ok
 just --show nightly | grep -q '^ *warn drift$' || fail "nightly does not warn on drift"; ok
@@ -171,6 +173,25 @@ penpot replaced && box_run 1 "secrets: token inside an older .penpot version" "l
 git reset -q --hard origin/main
 echo broken > 'a b.penpot' && commit_penpot && box_run 9 "secrets: unreadable .penpot file (unzip exit code)" "a b.penpot" -- "$real_just" secrets
 git reset -q --hard origin/main
+
+# doc-coverage (#131): 90 % passes and 89.9 % does not; a plain comment, an empty block and a block one
+# line too high do not count; test files are left out; a tree with no export and a failed
+# scan fail.
+cp "$root/scripts/doc-coverage.sh" scripts/
+exports() { # exports <documented> <undocumented>
+  { [ "$1" = 0 ] || for i in $(seq "$1"); do printf '/** Doc. */\nexport const d%s = 1\n' "$i"; done
+    [ "$2" = 0 ] || for i in $(seq "$2"); do printf '\nexport const u%s = 1\n' "$i"; done; } > src/a.ts
+}
+printf 'export const t = 1\n' | tee src/a.test.ts > src/b.test.tsx
+box_run 1 "doc-coverage: no export" "no export found" -- "$real_just" doc-coverage
+exports 9 1 && box_run 0 "doc-coverage: at the floor, tests left out" "90.0 % (9 of 10" -- "$real_just" doc-coverage
+exports 899 101 && box_run 1 "doc-coverage: just under the floor" "89.9 % (899 of 1000" -- "$real_just" doc-coverage
+printf '/* plain */\nexport const a = 1\n/** */\nexport const b = 1\n/** High. */\n\nexport const c = 1\n/**\n * Doc.\n */\nexport const d = 1\n' > src/a.ts
+box_run 1 "doc-coverage: only a filled block right above counts" "25.0 % (1 of 4" -- "$real_just" doc-coverage
+grep -q 'no doc block: src/a.ts:2: export const a' "$work/out" || fail "doc-coverage does not name the export without a doc block"; ok
+exports 1 0 && mkdir "$box/bad" && printf '#!/bin/sh\n/usr/bin/find "$@"; exit 1\n' > "$box/bad/find" && chmod +x "$box/bad/find"
+box_run 1 "doc-coverage: failed scan" - -- env PATH="$box/bad:$PATH" "$real_just" doc-coverage
+rm src/a.ts src/a.test.ts src/b.test.tsx
 
 # node-guard: the wrong major is refused before any step runs.
 echo 99.0.0 > .nvmrc

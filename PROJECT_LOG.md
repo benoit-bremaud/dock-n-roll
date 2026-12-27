@@ -694,3 +694,11 @@ Sensitivity: C and A stay top two and G last under value 45 or effort 35; E pass
 - `scripts/test-local-ci.sh` printed the caller's `SONAR_TOKEN` when that variable was exported; it now unsets it.
 - Eight moderate advisories remain (minimatch, semver), under the threshold.
 - Next: owner decision on PR #147.
+
+## 2026-12-27 — #131: documentation coverage in the gate
+
+- `just doc-coverage` (`scripts/doc-coverage.sh`) prints the figure, names the exports without a doc block and fails under 90 %. It is a step of `just lint`, so the pre-push check and the gate both run it.
+- Counting rule, unchanged from the hand count of the issue: exports of `src/**/*.ts(x)`, `*.test.*` left out, with a non-empty doc block right above. `fake-docker-daemon.ts` counts: it is a test helper, not a test.
+- 72.1 % (106 of 147 exports) before, 100 % (147) after: the 41 missing blocks are written, none is excluded.
+- Comments only under `src`: no behaviour change.
+- Stacked on #151, not merged yet.

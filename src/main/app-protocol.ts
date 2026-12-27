@@ -3,6 +3,7 @@ import { extname, resolve, sep } from 'node:path'
 /** Custom scheme the packaged dashboard is served from (ADR-0009, diagram 15). */
 export const APP_SCHEME = 'app'
 const APP_HOST = 'dashboard'
+/** The packaged dashboard page: the URL the window loads and the only one IPC calls are trusted from, unless a dev server is used. */
 export const APP_PAGE_URL = `${APP_SCHEME}://${APP_HOST}/index.html`
 
 const MIME_TYPES: Readonly<Record<string, string>> = {

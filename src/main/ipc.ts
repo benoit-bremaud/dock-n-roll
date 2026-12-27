@@ -10,6 +10,7 @@ function asId(value: unknown): string | null {
   return typeof value === 'string' && value.length > 0 && value.length < 4096 ? value : null
 }
 
+/** What the IPC handlers delegate to; they validate the call and hold no state of their own. */
 export interface IpcDeps {
   readonly controller: ServiceController
   readonly listBackground: () => Promise<BackgroundView>

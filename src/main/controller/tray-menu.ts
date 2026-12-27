@@ -13,6 +13,7 @@ export interface MenuEntry {
   readonly submenu?: readonly MenuEntry[]
 }
 
+/** What the menu entries call. `id` is a `ServiceView.id`, `name` a group of `ControllerState.groups`. */
 export interface TrayActions {
   start(id: string): void
   stop(id: string): void
@@ -25,6 +26,7 @@ export interface TrayActions {
   toggleAutostart(): void
 }
 
+/** Menu parts that do not come from `ControllerState`. */
 export interface TrayOptions {
   /** Current "Start at login" setting; absent when autostart is not available (dev builds). */
   readonly autostart?: boolean
